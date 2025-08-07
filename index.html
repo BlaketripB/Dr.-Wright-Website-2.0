@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wright Chiropractic</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="logo.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <img src="logo.jpg" alt="Wright Chiropractic Logo">
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a href="#book" style="color: #d4af37; font-weight: bold;">Book Online</a>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h2>Feel Better. Move Better. Live Better.</h2>
+    <p>Serving Payson, UT with trusted chiropractic care since 1996</p>
+    <a href="tel:8014658800">Call Now: (801) 465-8800</a>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>At Wright Chiropractic, our mission is simple: help every neighbor in southern Utah County move, work, and play without pain. Since opening our doors on 100 West in 1996, Dr. Darin E. Wright, DC—a Palmer College graduate with nearly three decades of hands-on experience—has provided gentle, evidence-based chiropractic care to thousands of families in Payson and the surrounding communities.</p>
+    <p>What makes us different? We listen. During your first visit you’ll receive a thorough evaluation and a personalized care plan that may include precise spinal adjustments, soft-tissue work, therapeutic exercise, and modern modalities like TENS.</p>
+  </section>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Chiropractic Adjustments</li>
+      <li>Sports-Injury Rehab</li>
+      <li>Pinched Nerve & Sciatica Treatment</li>
+      <li>TENS Therapy</li>
+      <li>Manual & Soft-Tissue Therapy</li>
+      <li>Individualized Exercise Plans</li>
+    </ul>
+  </section>
+
+  <section id="testimonials">
+    <h2>What Patients Are Saying</h2>
+    <div class="carousel">
+      <blockquote>“Dr. Wright is the best! Always professional, quick to listen, and truly helps me feel better every time I go.”</blockquote>
+      <blockquote>“They’re the only ones I trust with my family’s care.”</blockquote>
+      <blockquote>“Wright Chiropractic truly cares. My chronic back pain is finally under control!”</blockquote>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Address:</strong> 89 N 100 W, Payson, UT 84651</p>
+    <p><strong>Phone:</strong> <a href="tel:8014658800">(801) 465-8800</a></p>
+    <p><strong>Hours:</strong> Mon–Thu 8:30am–12:30pm & 2pm–5:30pm; Fri 8:30am–12:30pm</p>
+
+    <form class="contact-form">
+      <h3>Send Us a Message</h3>
+      <input type="text" placeholder="Your Name" required><br>
+      <input type="email" placeholder="Your Email" required><br>
+      <textarea placeholder="Your Message" rows="4" required></textarea><br>
+      <button type="submit">Send</button>
+    </form>
+
+    <h3>Find Us</h3>
+    <iframe src="https://www.google.com/maps?q=89+N+100+W,+Payson,+UT+84651&output=embed" width="100%" height="300" style="border:0; margin-top:20px;" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <section id="book">
+    <h2>Book Your Appointment</h2>
+    <p>Online booking coming soon. Call now or check back later!</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Wright Chiropractic Clinic, LLC</p>
+  </footer>
+
+  <button id="toTopBtn" onclick="scrollToTop()" style="position:fixed;bottom:20px;right:20px;padding:10px 15px;background:#d4af37;color:#121212;border:none;border-radius:5px;cursor:pointer;display:none;">Top ↑</button>
+
+  <script>
+    window.addEventListener("scroll", function() {
+      document.getElementById("toTopBtn").style.display = window.scrollY > 300 ? "block" : "none";
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
