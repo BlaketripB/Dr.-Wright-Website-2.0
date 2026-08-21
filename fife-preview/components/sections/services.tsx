@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  Activity,
+  Apple,
+  Brain,
   Dumbbell,
-  HeartPulse,
-  ShieldCheck,
+  Hand,
   Syringe,
   Zap,
   type LucideIcon,
@@ -22,39 +22,39 @@ type Service = {
 const SERVICES: Service[] = [
   {
     icon: Zap,
-    title: "Sports Chiropractic Adjustments",
+    title: "Chiropractic Adjustments",
     description:
-      "Precise, low-force adjustments that restore joint motion so you can train through the season without compensating.",
+      "Precise adjustments that restore joint motion and take pressure off the nervous system so the body can settle back into alignment.",
   },
   {
-    icon: Activity,
-    title: "Soft-Tissue & Manual Therapy",
+    icon: Brain,
+    title: "Applied Kinesiology",
     description:
-      "Instrument-assisted and hands-on release work that clears scar tissue, tight fascia and stubborn trigger points.",
+      "Muscle testing and neurological analysis to trace a complaint back to its source instead of treating whatever hurts loudest.",
+  },
+  {
+    icon: Dumbbell,
+    title: "Sports Injury Prevention & Rehab",
+    description:
+      "Physiotherapy and corrective exercise that rebuilds the weak link, then keeps it from becoming an injury again.",
   },
   {
     icon: Syringe,
     title: "Dry Needling",
     description:
-      "Targeted needling to calm overactive muscles and speed up recovery between hard training blocks.",
+      "Targeted needling to release overactive muscles and speed up recovery between hard training blocks.",
   },
   {
-    icon: HeartPulse,
-    title: "Injury Rehab",
+    icon: Hand,
+    title: "Cupping, Myofascial & Taping",
     description:
-      "Structured return-to-play programs for sprains, strains, tendinopathy and the nagging issues that never fully healed.",
+      "Deep-tissue myofascial work, cupping and dynamic taping to clear restricted tissue and support it while it heals.",
   },
   {
-    icon: Dumbbell,
-    title: "Strength & Mobility Coaching",
+    icon: Apple,
+    title: "Functional Nutrition",
     description:
-      "Movement screening plus a short, specific corrective program you can actually fit into your existing training.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Performance & Prevention",
-    description:
-      "Off-season durability work that finds the weak links before they turn into time on the sidelines.",
+      "Nutritional guidance built around what your recovery actually needs, so the work done in the clinic holds between visits.",
   },
 ];
 
@@ -91,7 +91,7 @@ function ServiceCard({ service }: { service: Service }) {
     <article className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-7 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-navy-850">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(30,155,255,0.16),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="accent-glow-top pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       />
 
       <div className="relative flex size-12 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent transition duration-300 group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-contrast">

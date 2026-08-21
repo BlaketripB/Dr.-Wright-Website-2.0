@@ -19,8 +19,9 @@ export function SiteFooter() {
                 {siteConfig.practice}
               </a>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Sports chiropractic care for Utah athletes who want a real plan,
-                not a quick crack and a rebooking reminder.
+                Sports chiropractic and applied kinesiology in Bluffdale, Utah.
+                Root-cause care built around your nervous system, not a
+                cookie-cutter plan.
               </p>
               <div className="mt-5 flex gap-3">
                 <SocialLink href={siteConfig.social.instagram} label="Instagram">

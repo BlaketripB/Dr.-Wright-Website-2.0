@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.doctor} | Sports Chiropractor in Utah`,
+  title: `${siteConfig.practice} | ${siteConfig.doctor}, Bluffdale UT`,
   description:
-    "Sports chiropractic care in Utah for athletes and weekend warriors. Injury rehab, soft-tissue therapy, dry needling and performance work from Dr. Colbey Fife, DC.",
+    "Sports chiropractic and applied kinesiology in Bluffdale, Utah. Adjustments, injury rehab, dry needling, cupping and functional nutrition from Dr. Colbey C. Fife, DC.",
 };
 
 export const viewport: Viewport = {

@@ -5,13 +5,14 @@ import { CheckCircle2 } from "lucide-react";
 import { PhotoFrame } from "@/components/photo-frame";
 import { Reveal } from "@/components/reveal";
 import { BookNowButton } from "@/components/book-now-button";
-import { siteConfig } from "@/lib/site-config";
+import { photos, siteConfig } from "@/lib/site-config";
 
 const CREDENTIALS = [
-  "Doctor of Chiropractic, Palmer College",
-  "Certified Chiropractic Sports Physician (CCSP)",
-  "Certified in dry needling and instrument-assisted soft-tissue therapy",
-  "Team chiropractor for local high school and club programs",
+  "Doctor of Chiropractic, Parker University",
+  "MS in Neuroscience, Parker University",
+  "BS in Kinesiology, University of Utah",
+  "Certified in Applied Kinesiology, dry needling, cupping and dynamic taping",
+  "Founder of Wasatch Wellness Chiropractic",
 ];
 
 export function About() {
@@ -30,6 +31,7 @@ export function About() {
             <PhotoFrame
               alt={`Portrait of ${siteConfig.doctor}`}
               aspect="4/5"
+              src={photos.portrait}
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="relative"
             />
@@ -52,17 +54,19 @@ export function About() {
           <Reveal direction="left" delay={0.14}>
             <div className="space-y-4 text-base leading-relaxed text-ink-muted">
               <p>
-                {siteConfig.doctorShort} is a sports chiropractor who spends his
-                days with runners, lifters, skiers and high school athletes
-                across Utah County. He grew up competing, went through his own
-                share of injuries, and built the practice he wished he had
-                access to back then.
+                {siteConfig.doctorShort} founded Wasatch Wellness Chiropractic
+                to build the kind of patient-centered clinic he had only seen
+                pieces of elsewhere. The practice works through the nervous
+                system to find the root cause of each case rather than chasing
+                symptoms, and there is no cookie-cutter plan, because no two
+                patients present the same way.
               </p>
               <p>
-                His approach is straightforward: figure out why the injury
-                happened, treat the tissue that hurts, then fix the movement
-                that caused it. You leave the first visit knowing your diagnosis,
-                your timeline and exactly what to do between appointments.
+                Alongside his Doctorate in Chiropractic he holds a Master&rsquo;s
+                in Neuroscience and certification in Applied Kinesiology, which
+                shapes how he assesses athletes: test the system, find the weak
+                link, then treat it. Care plans are designed to taper, starting
+                more frequent and stepping down as you improve.
               </p>
             </div>
           </Reveal>

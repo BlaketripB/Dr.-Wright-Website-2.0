@@ -63,7 +63,7 @@ function PlaceholderArt({ label, aspect }: { label: string; aspect: PhotoAspect 
   return (
     <div
       aria-hidden
-      className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_20%,rgba(30,155,255,0.22),transparent_60%),linear-gradient(160deg,#0e2039_0%,#06101f_100%)] p-6 text-center"
+      className="accent-glow-corner absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center"
     >
       <div className="grid-lines absolute inset-0 opacity-40" />
       <div className="relative flex size-12 items-center justify-center rounded-full border border-accent/30 bg-accent/10 text-accent">

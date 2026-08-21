@@ -3,18 +3,15 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown, Star } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import { BookNowButton } from "@/components/book-now-button";
-import { siteConfig } from "@/lib/site-config";
-
-/** Drop a real hero photo here (shot wide, roughly 16:9) to replace the gradient. */
-const HERO_PHOTO: string | undefined = undefined;
+import { photos, siteConfig } from "@/lib/site-config";
 
 const STATS = [
-  { value: "12+", label: "Years in practice" },
-  { value: "4,000+", label: "Athletes treated" },
-  { value: "Same day", label: "Injury appointments" },
+  { value: "Root cause", label: "Nervous-system approach" },
+  { value: "Ages 0–100+", label: "Newborns through pro athletes" },
+  { value: "Tapered plans", label: "Care that steps down as you improve" },
 ];
 
 export function Hero() {
@@ -45,9 +42,9 @@ export function Hero() {
         style={reduceMotion ? undefined : { y: backgroundY }}
         className="absolute inset-0 -top-[15%] h-[130%]"
       >
-        {HERO_PHOTO ? (
+        {photos.hero ? (
           <Image
-            src={HERO_PHOTO}
+            src={photos.hero}
             alt=""
             fill
             priority
@@ -55,7 +52,13 @@ export function Hero() {
             className="object-cover"
           />
         ) : null}
-        <div className="absolute inset-0 bg-[linear-gradient(150deg,#06101f_0%,#0a172b_45%,#030913_100%)]" />
+        <div
+          className={
+            photos.hero
+              ? "absolute inset-0 bg-[linear-gradient(150deg,rgba(6,16,31,0.92)_0%,rgba(10,23,43,0.78)_45%,rgba(3,9,19,0.95)_100%)]"
+              : "absolute inset-0 bg-[linear-gradient(150deg,#06101f_0%,#0a172b_45%,#030913_100%)]"
+          }
+        />
         <div className="grid-lines absolute inset-0 opacity-50" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-navy-950" />
       </motion.div>
@@ -76,7 +79,7 @@ export function Hero() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="flex max-w-3xl flex-col items-start gap-7"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.18em] text-ink-muted uppercase backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-ink-muted uppercase backdrop-blur sm:text-xs sm:tracking-[0.18em]">
             <span className="size-1.5 rounded-full bg-accent" />
             {siteConfig.eyebrow}
           </span>
@@ -103,14 +106,10 @@ export function Hero() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3 text-sm text-ink-muted">
-            <span className="flex gap-0.5 text-accent">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Star key={index} className="size-4 fill-current" />
-              ))}
-            </span>
-            <span>Rated 5.0 by Utah athletes</span>
-          </div>
+          <p className="text-sm text-ink-muted">
+            <span className="text-accent">DC · MS Neuroscience</span> · Certified
+            in Applied Kinesiology
+          </p>
         </motion.div>
 
         <motion.dl

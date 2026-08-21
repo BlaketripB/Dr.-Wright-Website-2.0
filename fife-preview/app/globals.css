@@ -5,9 +5,9 @@
   link, icon and highlight on the site.
 */
 :root {
-  --brand-accent: #1e9bff;
-  --brand-accent-hover: #57b6ff;
-  --brand-accent-contrast: #03101f;
+  --brand-accent: #4fd1c5;
+  --brand-accent-hover: #6fe3d8;
+  --brand-accent-contrast: #04201d;
 }
 
 @theme {
@@ -57,11 +57,31 @@
 }
 
 @layer components {
-  /* Faint blueprint grid used behind the hero and map placeholder. */
+  /* Faint blueprint grid used behind the hero and image placeholders. */
   .grid-lines {
     background-image:
       linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
     background-size: 56px 56px;
+  }
+
+  /* Accent-tinted washes. Derived from --brand-accent so they follow the
+     brand color instead of drifting out of sync with it. */
+  .accent-glow-top {
+    background-image: radial-gradient(
+      circle at top,
+      color-mix(in oklab, var(--brand-accent) 16%, transparent),
+      transparent 65%
+    );
+  }
+
+  .accent-glow-corner {
+    background-image:
+      radial-gradient(
+        circle at 30% 20%,
+        color-mix(in oklab, var(--brand-accent) 22%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(160deg, var(--color-navy-800) 0%, var(--color-navy-900) 100%);
   }
 }

@@ -11,6 +11,13 @@ type Review = {
   detail: string;
 };
 
+/**
+ * PLACEHOLDER TESTIMONIALS — NOT REAL PATIENTS.
+ *
+ * These were written as design filler. Publishing invented testimonials for a
+ * real practice misrepresents patient experience, so replace every entry with
+ * genuine, attributable reviews (or delete the section) before this goes live.
+ */
 const REVIEWS: Review[] = [
   {
     quote:

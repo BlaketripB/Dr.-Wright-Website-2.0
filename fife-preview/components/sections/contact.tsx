@@ -3,13 +3,9 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 import { BookNowButton } from "@/components/book-now-button";
-import { PhotoFrame } from "@/components/photo-frame";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { siteConfig } from "@/lib/site-config";
-
-/** Swap for a clinic exterior shot, or replace the frame with a map embed. */
-const CLINIC_PHOTO: string | undefined = undefined;
 
 export function Contact() {
   return (
@@ -38,6 +34,9 @@ export function Contact() {
                   <br />
                   {siteConfig.address.city}
                 </a>
+                <span className="mt-1 block text-ink-muted">
+                  {siteConfig.address.landmark}
+                </span>
               </ContactRow>
 
               <ContactRow icon={Phone} label="Phone">
@@ -59,11 +58,16 @@ export function Contact() {
               </ContactRow>
 
               <ContactRow icon={Clock} label="Hours">
-                <ul className="flex flex-col gap-1.5">
+                <ul className="flex flex-col gap-2 sm:gap-1.5">
                   {siteConfig.hours.map((entry) => (
-                    <li key={entry.days} className="flex justify-between gap-6">
-                      <span>{entry.days}</span>
-                      <span className="text-ink-muted">{entry.time}</span>
+                    <li
+                      key={entry.days}
+                      className="flex flex-col sm:flex-row sm:justify-between sm:gap-6"
+                    >
+                      <span className="whitespace-nowrap">{entry.days}</span>
+                      <span className="text-ink-muted sm:text-right">
+                        {entry.time}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -74,16 +78,26 @@ export function Contact() {
           </Reveal>
 
           <Reveal direction="left" delay={0.1}>
-            <PhotoFrame
-              alt="Clinic location map"
-              aspect="3/2"
-              src={CLINIC_PHOTO}
-              sizes="(min-width: 1024px) 55vw, 100vw"
-            />
+            <MapEmbed />
           </Reveal>
         </div>
       </div>
     </section>
+  );
+}
+
+function MapEmbed() {
+  return (
+    <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-white/10 bg-navy-850">
+      <iframe
+        title={`Map to ${siteConfig.practice}`}
+        src={siteConfig.address.mapsEmbedUrl}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+        className="absolute inset-0 size-full border-0"
+      />
+    </div>
   );
 }
 
