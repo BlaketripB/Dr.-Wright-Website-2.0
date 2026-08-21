@@ -26,10 +26,12 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Background drifts slower than the content, which creates the depth.
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
-  const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "45%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "32%"]);
+  // Pixel offsets, not percentages: each layer sizes differently, so percentages
+  // would resolve against different heights and scramble the depth order.
+  // The further back a layer sits, the more it lags the page.
+  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const glowY = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 50]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
@@ -41,7 +43,7 @@ export function Hero() {
       <motion.div
         aria-hidden
         style={reduceMotion ? undefined : { y: backgroundY }}
-        className="absolute inset-0 -top-[10%] h-[120%]"
+        className="absolute inset-0 -top-[15%] h-[130%]"
       >
         {HERO_PHOTO ? (
           <Image
