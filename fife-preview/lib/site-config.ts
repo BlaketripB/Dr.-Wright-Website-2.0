@@ -55,14 +55,30 @@ export const siteConfig = {
 } as const;
 
 /**
- * Photo slots. Drop a file into `public/` and uncomment the matching line.
- * While a slot is unset it renders a labelled placeholder locked to the right
- * aspect ratio, so filling it in never reflows the page.
+ * Photo slots.
+ *
+ * Both logo files are square-ish badges with an opaque background baked in
+ * (they are screenshots, not cut-outs), so they are clipped to a circle where
+ * they are used. `logoDark` is the version drawn for dark backgrounds and is
+ * the only one that suits this navy layout; `logoLight` is dark artwork on
+ * white and is kept here for light-background use such as email or print.
  */
-export const photos: { hero?: string; portrait?: string } = {
-  // hero: "/coaching-1.jpg",        // wide, used full-bleed behind the hero
-  // portrait: "/portrait-blue.jpg", // 4:5 portrait for the about section
-};
+export const photos = {
+  hero: "/coaching-1.jpg",
+  portrait: "/portrait-blue.jpg",
+  logoDark: "/logo-dark.png",
+  logoLight: "/logo-light.png",
+  gallery: [
+    {
+      src: "/coaching-2.jpg",
+      alt: "Dr. Fife working with an athlete during a field training session",
+    },
+    {
+      src: "/office-pointing.jpg",
+      alt: "Dr. Fife explaining a treatment plan in the clinic",
+    },
+  ],
+} as const;
 
 export function isExternalLink(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");

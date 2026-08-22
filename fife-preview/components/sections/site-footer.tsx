@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
+
 import { Reveal } from "@/components/reveal";
-import { siteConfig } from "@/lib/site-config";
+import { photos, siteConfig } from "@/lib/site-config";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -14,8 +16,15 @@ export function SiteFooter() {
             <div className="max-w-sm">
               <a
                 href="#top"
-                className="text-lg font-semibold tracking-tight transition-colors hover:text-accent"
+                className="group inline-flex items-center gap-3 text-lg font-semibold tracking-tight transition-colors hover:text-accent"
               >
+                <Image
+                  src={photos.logoDark}
+                  alt=""
+                  width={176}
+                  height={176}
+                  className="size-12 shrink-0 rounded-full object-cover ring-1 ring-white/10 transition duration-300 group-hover:ring-accent/50"
+                />
                 {siteConfig.practice}
               </a>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">

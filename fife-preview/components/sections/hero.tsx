@@ -42,24 +42,18 @@ export function Hero() {
         style={reduceMotion ? undefined : { y: backgroundY }}
         className="absolute inset-0 -top-[15%] h-[130%]"
       >
-        {photos.hero ? (
-          <Image
-            src={photos.hero}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        ) : null}
-        <div
-          className={
-            photos.hero
-              ? "absolute inset-0 bg-[linear-gradient(150deg,rgba(6,16,31,0.92)_0%,rgba(10,23,43,0.78)_45%,rgba(3,9,19,0.95)_100%)]"
-              : "absolute inset-0 bg-[linear-gradient(150deg,#06101f_0%,#0a172b_45%,#030913_100%)]"
-          }
+        <Image
+          src={photos.hero}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          /* The shot is vertical; bias the crop upward so the subject's head
+             survives on wide viewports. */
+          className="object-cover object-[center_22%]"
         />
-        <div className="grid-lines absolute inset-0 opacity-50" />
+        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(3,9,19,0.94)_0%,rgba(3,9,19,0.82)_42%,rgba(3,9,19,0.6)_74%,rgba(3,9,19,0.86)_100%)]" />
+        <div className="grid-lines absolute inset-0 opacity-20" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-navy-950" />
       </motion.div>
 

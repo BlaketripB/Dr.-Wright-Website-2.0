@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 
 import { BookNowButton } from "@/components/book-now-button";
 import { cn } from "@/lib/utils";
-import { siteConfig } from "@/lib/site-config";
+import { photos, siteConfig } from "@/lib/site-config";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -28,12 +29,17 @@ export function SiteHeader() {
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 sm:gap-6">
-        <a
-          href="#top"
-          className="min-w-0 truncate text-base font-semibold tracking-tight transition-colors hover:text-accent"
-        >
-          <span className="sm:hidden">{siteConfig.practiceShort}</span>
-          <span className="hidden sm:inline">{siteConfig.practice}</span>
+        <a href="#top" aria-label={`${siteConfig.practice} — back to top`} className="shrink-0">
+          <Image
+            src={photos.logoDark}
+            alt={siteConfig.practice}
+            width={176}
+            height={176}
+            priority
+            /* The badge ships with an opaque background, so clip it to the
+               circle to keep it from reading as a box on the navy header. */
+            className="size-11 rounded-full object-cover ring-1 ring-white/10 transition duration-300 hover:ring-accent/50"
+          />
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">

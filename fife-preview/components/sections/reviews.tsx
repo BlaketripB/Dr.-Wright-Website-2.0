@@ -1,48 +1,20 @@
 "use client";
 
-import { Quote, Star } from "lucide-react";
+import { Quote } from "lucide-react";
 
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
 
-type Review = {
-  quote: string;
-  name: string;
-  detail: string;
-};
-
 /**
- * PLACEHOLDER TESTIMONIALS — NOT REAL PATIENTS.
- *
- * These were written as design filler. Publishing invented testimonials for a
- * real practice misrepresents patient experience, so replace every entry with
- * genuine, attributable reviews (or delete the section) before this goes live.
+ * Real reviews published on the practice's website, quoted verbatim.
+ * They arrived without attribution, so each is credited only as a patient
+ * review — do not add names, roles or star ratings that were not supplied.
  */
-const REVIEWS: Review[] = [
-  {
-    quote:
-      "I came in three weeks out from a marathon with hip pain I was sure would end my race. Dr. Fife found the problem in one visit and I finished with a personal best.",
-    name: "Marcus T.",
-    detail: "Marathon runner",
-  },
-  {
-    quote:
-      "He actually explains what is going on instead of just cracking your back and sending you out the door. My shoulder has not felt this good in years.",
-    name: "Alyssa R.",
-    detail: "CrossFit athlete",
-  },
-  {
-    quote:
-      "My son tweaked his knee mid-season and we got in the same day. He was back at practice the following week with a plan to keep it from happening again.",
-    name: "Danielle P.",
-    detail: "Soccer parent",
-  },
-  {
-    quote:
-      "Best sports chiro in Utah County, hands down. The mobility work he gave me made a bigger difference than months of stretching on my own.",
-    name: "Cody W.",
-    detail: "Powerlifter",
-  },
+const REVIEWS: string[] = [
+  "Dr. Fife is the best of the best. This man released my TMJ and my neck pain for the first time in decades. He seems to have the touch with backs and all of the other joints.",
+  "I have had shoulder problems for years. Dr. Fife is the first doctor that is actually taking the time each appointment to make sure we get to the root of the problem instead of just a temporary solution.",
+  "I came in with pregnancy discomfort and was hesitant. Dr. Fife took the time to walk me through everything, and he changed my life. This pregnancy is less scary and far more comfortable.",
+  "Walked in and I could not move my neck and was unable to sleep for a week. Walked out feeling great.",
 ];
 
 export function Reviews() {
@@ -51,18 +23,14 @@ export function Reviews() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Patient reviews"
-          title="Athletes who got back in the game"
-          description="A few words from the runners, lifters and parents who trust the practice with their recovery."
+          title="In their own words"
+          description="Reviews published on the practice's website."
         />
 
         <div className="mt-16 grid gap-5 sm:grid-cols-2">
-          {REVIEWS.map((review, index) => (
-            <Reveal
-              key={review.name}
-              delay={(index % 2) * 0.1}
-              className="h-full"
-            >
-              <ReviewCard review={review} />
+          {REVIEWS.map((quote, index) => (
+            <Reveal key={quote} delay={(index % 2) * 0.1} className="h-full">
+              <ReviewCard quote={quote} />
             </Reveal>
           ))}
         </div>
@@ -71,7 +39,7 @@ export function Reviews() {
   );
 }
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ quote }: { quote: string }) {
   return (
     <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-8 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-navy-850">
       <Quote
@@ -79,23 +47,14 @@ function ReviewCard({ review }: { review: Review }) {
         className="absolute -top-2 right-4 size-20 text-white/5 transition-colors duration-300 group-hover:text-accent/10"
       />
 
-      <div className="relative flex gap-0.5 text-accent">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <Star key={index} className="size-4 fill-current" />
-        ))}
-      </div>
-
       <blockquote className="relative flex-1 text-base leading-relaxed text-ink">
-        &ldquo;{review.quote}&rdquo;
+        &ldquo;{quote}&rdquo;
       </blockquote>
 
       <figcaption className="relative flex items-center gap-3 border-t border-white/10 pt-5">
-        <span className="flex size-10 items-center justify-center rounded-full border border-accent/25 bg-accent/10 text-sm font-semibold text-accent">
-          {review.name.charAt(0)}
-        </span>
-        <span>
-          <span className="block text-sm font-semibold text-ink">{review.name}</span>
-          <span className="block text-xs text-ink-muted">{review.detail}</span>
+        <span aria-hidden className="h-px w-6 bg-accent" />
+        <span className="text-xs font-semibold tracking-[0.16em] text-ink-muted uppercase">
+          Patient Review
         </span>
       </figcaption>
     </figure>
