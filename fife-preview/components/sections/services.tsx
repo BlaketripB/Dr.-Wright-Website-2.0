@@ -60,7 +60,7 @@ const SERVICES: Service[] = [
 
 export function Services() {
   return (
-    <section id="services" className="scroll-mt-24 bg-navy-950 py-24 sm:py-32">
+    <section id="services" className="scroll-mt-24 bg-base-950 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="What we treat"
@@ -88,7 +88,7 @@ function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
 
   return (
-    <article className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-7 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-navy-850">
+    <article className="group relative h-full overflow-hidden rounded-2xl border border-line bg-forest-800 p-7 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-forest-700">
       <div
         aria-hidden
         className="accent-glow-top pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

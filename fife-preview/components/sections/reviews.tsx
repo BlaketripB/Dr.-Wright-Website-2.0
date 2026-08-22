@@ -19,7 +19,7 @@ const REVIEWS: string[] = [
 
 export function Reviews() {
   return (
-    <section id="reviews" className="scroll-mt-24 bg-navy-950 py-24 sm:py-32">
+    <section id="reviews" className="scroll-mt-24 border-y border-line/60 bg-forest-900 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Patient reviews"
@@ -41,17 +41,17 @@ export function Reviews() {
 
 function ReviewCard({ quote }: { quote: string }) {
   return (
-    <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-8 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-navy-850">
+    <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-line bg-forest-800 p-8 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-forest-700">
       <Quote
         aria-hidden
-        className="absolute -top-2 right-4 size-20 text-white/5 transition-colors duration-300 group-hover:text-accent/10"
+        className="absolute -top-2 right-4 size-20 text-forest-600/50 transition-colors duration-300 group-hover:text-accent/15"
       />
 
       <blockquote className="relative flex-1 text-base leading-relaxed text-ink">
         &ldquo;{quote}&rdquo;
       </blockquote>
 
-      <figcaption className="relative flex items-center gap-3 border-t border-white/10 pt-5">
+      <figcaption className="relative flex items-center gap-3 border-t border-line pt-5">
         <span aria-hidden className="h-px w-6 bg-accent" />
         <span className="text-xs font-semibold tracking-[0.16em] text-ink-muted uppercase">
           Patient Review

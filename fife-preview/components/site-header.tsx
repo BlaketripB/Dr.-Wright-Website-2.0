@@ -24,7 +24,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled
-          ? "border-b border-white/10 bg-navy-950/85 backdrop-blur-lg"
+          ? "border-b border-line bg-base-950/85 backdrop-blur-lg"
           : "border-b border-transparent",
       )}
     >
@@ -38,7 +38,7 @@ export function SiteHeader() {
             priority
             /* The badge ships with an opaque background, so clip it to the
                circle to keep it from reading as a box on the navy header. */
-            className="size-11 rounded-full object-cover ring-1 ring-white/10 transition duration-300 hover:ring-accent/50"
+            className="size-11 rounded-full object-cover ring-1 ring-line transition duration-300 hover:ring-accent/50"
           />
         </a>
 

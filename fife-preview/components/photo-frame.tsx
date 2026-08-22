@@ -38,7 +38,7 @@ export function PhotoFrame({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-white/10 bg-navy-850",
+        "relative overflow-hidden rounded-3xl border border-line bg-forest-800",
         ASPECT_CLASS[aspect],
         className,
       )}
@@ -70,7 +70,7 @@ function PlaceholderArt({ label, aspect }: { label: string; aspect: PhotoAspect 
         <ImageIcon className="size-5" />
       </div>
       <p className="relative max-w-[24ch] text-sm font-medium text-ink-muted">{label}</p>
-      <span className="relative rounded-full border border-white/10 px-3 py-1 font-mono text-[11px] tracking-wide text-ink-muted/80">
+      <span className="relative rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-wide text-ink-muted/80">
         {aspect}
       </span>
     </div>

@@ -19,7 +19,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-y border-white/5 bg-navy-900 py-24 sm:py-32"
+      className="scroll-mt-24 border-y border-line/60 bg-forest-900 py-24 sm:py-32"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
         <Reveal direction="right">

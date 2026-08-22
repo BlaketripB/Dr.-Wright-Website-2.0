@@ -9,7 +9,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-navy-950">
+    <footer className="border-t border-line bg-base-950">
       <Reveal amount={0.1}>
         <div className="mx-auto max-w-6xl px-6 py-14">
           <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
@@ -23,7 +23,7 @@ export function SiteFooter() {
                   alt=""
                   width={176}
                   height={176}
-                  className="size-12 shrink-0 rounded-full object-cover ring-1 ring-white/10 transition duration-300 group-hover:ring-accent/50"
+                  className="size-12 shrink-0 rounded-full object-cover ring-1 ring-line transition duration-300 group-hover:ring-accent/50"
                 />
                 {siteConfig.practice}
               </a>
@@ -92,7 +92,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {year} {siteConfig.practice}. All rights reserved.
             </p>
@@ -119,7 +119,7 @@ function SocialLink({
     <a
       href={href}
       aria-label={label}
-      className="flex size-9 items-center justify-center rounded-full border border-white/12 text-ink-muted transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+      className="flex size-9 items-center justify-center rounded-full border border-line text-ink-muted transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
     >
       {children}
     </a>

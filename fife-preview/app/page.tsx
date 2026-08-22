@@ -5,6 +5,7 @@ import { About } from "@/components/sections/about";
 import { Gallery } from "@/components/sections/gallery";
 import { Reviews } from "@/components/sections/reviews";
 import { Contact } from "@/components/sections/contact";
+import { CtaBand } from "@/components/sections/cta-band";
 import { SiteFooter } from "@/components/sections/site-footer";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <Gallery />
         <Reviews />
         <Contact />
+        <CtaBand />
       </main>
       <SiteFooter />
     </>

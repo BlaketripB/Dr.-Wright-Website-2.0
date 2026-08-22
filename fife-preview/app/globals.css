@@ -10,14 +10,28 @@
   --brand-accent-contrast: #04201d;
 }
 
+/*
+  Two-layer surface system, drawn from the logo: near-black with a green
+  undertone as the base, deep forest green as the raised surface. The only
+  accent is the teal above — nothing else in here is allowed to compete.
+*/
 @theme {
-  --color-navy-950: #030913;
-  --color-navy-900: #06101f;
-  --color-navy-850: #0a172b;
-  --color-navy-800: #0e2039;
-  --color-navy-700: #16304f;
-  --color-ink: #eef4fc;
-  --color-ink-muted: #9db0c9;
+  /* Base. The page sits here. */
+  --color-base-950: #050d0a;
+  --color-base-900: #081511;
+
+  /* Forest surfaces, darkest to lightest. */
+  --color-forest-900: #0d2620;
+  --color-forest-800: #14352c;
+  --color-forest-700: #1a3d34;
+  --color-forest-600: #224d42;
+
+  /* Hairlines and dividers: desaturated teal-green, never gray. */
+  --color-line: #1e3f37;
+  --color-line-strong: #2c5c50;
+
+  --color-ink: #eef7f3;
+  --color-ink-muted: #9fb8b0;
 }
 
 @theme inline {
@@ -34,7 +48,7 @@
   }
 
   body {
-    background-color: var(--color-navy-950);
+    background-color: var(--color-base-950);
     color: var(--color-ink);
     font-family: var(--font-sans), system-ui, sans-serif;
   }
@@ -60,8 +74,8 @@
   /* Faint blueprint grid used behind the hero and image placeholders. */
   .grid-lines {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-line-strong) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line-strong) 55%, transparent) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
@@ -82,6 +96,6 @@
         color-mix(in oklab, var(--brand-accent) 22%, transparent),
         transparent 60%
       ),
-      linear-gradient(160deg, var(--color-navy-800) 0%, var(--color-navy-900) 100%);
+      linear-gradient(160deg, var(--color-forest-700) 0%, var(--color-forest-900) 100%);
   }
 }

@@ -35,7 +35,7 @@ export function Hero() {
     <section
       ref={sectionRef}
       id="top"
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-navy-950 pt-28 pb-20"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-base-950 pt-28 pb-20"
     >
       <motion.div
         aria-hidden
@@ -52,9 +52,9 @@ export function Hero() {
              survives on wide viewports. */
           className="object-cover object-[center_22%]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(3,9,19,0.94)_0%,rgba(3,9,19,0.82)_42%,rgba(3,9,19,0.6)_74%,rgba(3,9,19,0.86)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(5,13,10,0.94)_0%,rgba(9,26,21,0.84)_42%,rgba(13,38,32,0.6)_74%,rgba(5,13,10,0.88)_100%)]" />
         <div className="grid-lines absolute inset-0 opacity-20" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-navy-950" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-base-950" />
       </motion.div>
 
       <motion.div
@@ -73,7 +73,7 @@ export function Hero() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="flex max-w-3xl flex-col items-start gap-7"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/5 px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-ink-muted uppercase backdrop-blur sm:text-xs sm:tracking-[0.18em]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-forest-800/60 px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-ink-muted uppercase backdrop-blur sm:text-xs sm:tracking-[0.18em]">
             <span className="size-1.5 rounded-full bg-accent" />
             {siteConfig.eyebrow}
           </span>
@@ -94,7 +94,7 @@ export function Hero() {
             <BookNowButton size="lg" className="w-full sm:w-auto" />
             <a
               href="#services"
-              className="inline-flex w-full items-center justify-center rounded-full border border-white/15 px-8 py-4 text-base font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-white/5 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-full border border-line-strong px-8 py-4 text-base font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-forest-800/70 sm:w-auto"
             >
               Explore services
             </a>
@@ -110,10 +110,10 @@ export function Hero() {
           initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3"
+          className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
         >
           {STATS.map((stat) => (
-            <div key={stat.label} className="bg-navy-900/80 px-6 py-5 backdrop-blur">
+            <div key={stat.label} className="bg-forest-900/85 px-6 py-5 backdrop-blur">
               <dt className="text-2xl font-semibold text-ink">{stat.value}</dt>
               <dd className="mt-1 text-sm text-ink-muted">{stat.label}</dd>
             </div>

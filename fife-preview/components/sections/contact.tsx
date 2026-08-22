@@ -11,7 +11,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 border-t border-white/5 bg-navy-900 py-24 sm:py-32"
+      className="scroll-mt-24 border-t border-line/60 bg-base-950 py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
@@ -22,7 +22,7 @@ export function Contact() {
 
         <div className="mt-16 grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
           <Reveal direction="right">
-            <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-navy-850 p-8">
+            <div className="flex flex-col gap-6 rounded-2xl border border-line bg-forest-800 p-8">
               <ContactRow icon={MapPin} label="Address">
                 <a
                   href={siteConfig.address.mapsUrl}
@@ -88,7 +88,7 @@ export function Contact() {
 
 function MapEmbed() {
   return (
-    <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-white/10 bg-navy-850">
+    <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-line bg-forest-800">
       <iframe
         title={`Map to ${siteConfig.practice}`}
         src={siteConfig.address.mapsEmbedUrl}
