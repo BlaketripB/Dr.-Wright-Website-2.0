@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   title: `${siteConfig.practice} | ${siteConfig.doctor}, Bluffdale UT`,
   description:
     "Sports chiropractic and applied kinesiology in Bluffdale, Utah. Adjustments, injury rehab, dry needling, cupping and functional nutrition from Dr. Colbey C. Fife, DC.",
+  // PREVIEW ONLY — remove this block (and app/robots.ts) at launch.
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false },
+  },
 };
 
 export const viewport: Viewport = {

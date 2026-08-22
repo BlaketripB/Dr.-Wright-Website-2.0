@@ -40,12 +40,6 @@ export const siteConfig = {
     { days: "Sat / Sun", time: "Closed" },
   ],
 
-  // TODO: confirm the real profile URLs with Dr. Fife.
-  social: {
-    instagram: "#",
-    facebook: "#",
-  },
-
   nav: [
     { label: "Services", href: "#services" },
     { label: "About", href: "#about" },
