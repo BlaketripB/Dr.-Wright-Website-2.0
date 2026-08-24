@@ -9,9 +9,9 @@ import { BookNowButton } from "@/components/book-now-button";
 import { photos, siteConfig } from "@/lib/site-config";
 
 const STATS = [
-  { value: "Root cause", label: "Nervous-system approach" },
-  { value: "Ages 0–100+", label: "Newborns through pro athletes" },
-  { value: "Tapered plans", label: "Care that steps down as you improve" },
+  { value: "Sports medicine", label: "Chiropractic sports physician" },
+  { value: "Ages 0–100+", label: "With a specialty in athletes" },
+  { value: "PNK", label: "Signature technique he developed" },
 ];
 
 export function Hero() {
@@ -52,7 +52,7 @@ export function Hero() {
              survives on wide viewports. */
           className="object-cover object-[center_22%]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(5,13,10,0.94)_0%,rgba(9,26,21,0.84)_42%,rgba(13,38,32,0.6)_74%,rgba(5,13,10,0.88)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(10,10,10,0.95)_0%,rgba(0,36,23,0.86)_42%,rgba(0,53,36,0.58)_74%,rgba(10,10,10,0.9)_100%)]" />
         <div className="grid-lines absolute inset-0 opacity-20" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-base-950" />
       </motion.div>
@@ -73,28 +73,29 @@ export function Hero() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="flex max-w-3xl flex-col items-start gap-7"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-forest-800/60 px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-ink-muted uppercase backdrop-blur sm:text-xs sm:tracking-[0.18em]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-800/60 px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-ink-muted uppercase backdrop-blur sm:text-xs sm:tracking-[0.18em]">
             <span className="size-1.5 rounded-full bg-accent" />
             {siteConfig.eyebrow}
           </span>
 
           <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl">
-            Move fast.
+            Test. Treat. Train.
             <br />
-            Recover <span className="text-accent">faster</span>.
+            <span className="text-accent">Perform.</span>
           </h1>
 
           <p className="max-w-xl text-lg leading-relaxed text-ink-muted">
-            Sports chiropractic care in Utah for athletes and weekend warriors
-            who refuse to slow down. Get a plan built around your sport, not a
-            one-size-fits-all adjustment.
+            Sports medicine chiropractic built around recovery and performance —
+            find the weak link, treat it, then train it so it holds. Dr. Fife
+            sees everyone from newborns to hundred-year-olds, with a specialty
+            in athletes.
           </p>
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <BookNowButton size="lg" className="w-full sm:w-auto" />
             <a
               href="#services"
-              className="inline-flex w-full items-center justify-center rounded-full border border-line-strong px-8 py-4 text-base font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-forest-800/70 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-full border border-line-strong px-8 py-4 text-base font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-800/70 sm:w-auto"
             >
               Explore services
             </a>
@@ -113,7 +114,7 @@ export function Hero() {
           className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
         >
           {STATS.map((stat) => (
-            <div key={stat.label} className="bg-forest-900/85 px-6 py-5 backdrop-blur">
+            <div key={stat.label} className="bg-surface-900/85 px-6 py-5 backdrop-blur">
               <dt className="text-2xl font-semibold text-ink">{stat.value}</dt>
               <dd className="mt-1 text-sm text-ink-muted">{stat.label}</dd>
             </div>

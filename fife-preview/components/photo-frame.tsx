@@ -38,7 +38,7 @@ export function PhotoFrame({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-line bg-forest-800",
+        "relative overflow-hidden rounded-3xl border border-line bg-surface-800",
         ASPECT_CLASS[aspect],
         className,
       )}

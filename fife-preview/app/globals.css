@@ -1,43 +1,60 @@
 @import "tailwindcss";
 
 /*
-  Brand accent lives here. Changing these three values re-skins every button,
-  link, icon and highlight on the site.
+  Brand colors. Everything else in this file is derived from these.
+
+  - accent    bright blue, the only colour used for buttons and highlights.
+                It has the strongest contrast on dark surfaces of the brand set.
+  - secondary teal, used for hairlines and icon chips, never for text
+                (it only reaches 3.9:1 on the base and would fail AA).
+  - micro     orange, reserved for the "in progress" credential markers. Used
+                as a dot and a border only, never as text, for the same reason.
 */
 :root {
-  --brand-accent: #4fd1c5;
-  --brand-accent-hover: #6fe3d8;
-  --brand-accent-contrast: #04201d;
+  --brand-accent: #00aeef;
+  --brand-accent-hover: #3cc4f5;
+  --brand-accent-contrast: #001721;
+  --brand-secondary: #007b8a;
+  --brand-micro: #db6e3b;
 }
 
 /*
-  Two-layer surface system, drawn from the logo: near-black with a green
-  undertone as the base, deep forest green as the raised surface. The only
-  accent is the teal above — nothing else in here is allowed to compete.
+  Two-layer surface system:
+    base    — black through charcoal, the page sits here
+    surface — the deep green family, built around the brand #003524
 */
 @theme {
-  /* Base. The page sits here. */
-  --color-base-950: #050d0a;
-  --color-base-900: #081511;
+  --color-base-950: #0a0a0a;
+  --color-base-900: #151515;
+  --color-base-800: #222222;
+  --color-charcoal: #333333;
 
-  /* Forest surfaces, darkest to lightest. */
-  --color-forest-900: #0d2620;
-  --color-forest-800: #14352c;
-  --color-forest-700: #1a3d34;
-  --color-forest-600: #224d42;
+  --color-surface-900: #002417;
+  --color-surface-800: #003524;
+  --color-surface-700: #004630;
+  --color-surface-600: #00583d;
 
-  /* Hairlines and dividers: desaturated teal-green, never gray. */
-  --color-line: #1e3f37;
-  --color-line-strong: #2c5c50;
+  /* Hairlines derived from the teal. */
+  --color-line: #0e4c55;
+  --color-line-strong: #16707e;
 
-  --color-ink: #eef7f3;
-  --color-ink-muted: #9fb8b0;
+  /*
+    A lighter tint of the brand teal. The teal itself only reaches 2.7:1 on the
+    green surfaces, so anything that has to clear the 3:1 non-text threshold on
+    a card uses this instead (4.3:1).
+  */
+  --color-secondary-light: #1fa0b0;
+
+  --color-ink: #f4f8f9;
+  --color-ink-muted: #a8bfc3;
 }
 
 @theme inline {
   --color-accent: var(--brand-accent);
   --color-accent-hover: var(--brand-accent-hover);
   --color-accent-contrast: var(--brand-accent-contrast);
+  --color-secondary: var(--brand-secondary);
+  --color-micro: var(--brand-micro);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -74,17 +91,16 @@
   /* Faint blueprint grid used behind the hero and image placeholders. */
   .grid-lines {
     background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--color-line-strong) 55%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--color-line-strong) 55%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-line-strong) 50%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line-strong) 50%, transparent) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
-  /* Accent-tinted washes. Derived from --brand-accent so they follow the
-     brand color instead of drifting out of sync with it. */
+  /* Accent-tinted washes, derived so they follow the brand color. */
   .accent-glow-top {
     background-image: radial-gradient(
       circle at top,
-      color-mix(in oklab, var(--brand-accent) 16%, transparent),
+      color-mix(in oklab, var(--brand-accent) 14%, transparent),
       transparent 65%
     );
   }
@@ -93,9 +109,9 @@
     background-image:
       radial-gradient(
         circle at 30% 20%,
-        color-mix(in oklab, var(--brand-accent) 22%, transparent),
+        color-mix(in oklab, var(--brand-accent) 18%, transparent),
         transparent 60%
       ),
-      linear-gradient(160deg, var(--color-forest-700) 0%, var(--color-forest-900) 100%);
+      linear-gradient(160deg, var(--color-surface-700) 0%, var(--color-surface-900) 100%);
   }
 }

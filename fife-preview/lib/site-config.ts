@@ -12,7 +12,7 @@ export const siteConfig = {
   practice: "Wasatch Wellness Chiropractic",
   /** Used where the full name would crowd the layout, e.g. the mobile header. */
   practiceShort: "Wasatch Wellness",
-  eyebrow: "Sports Chiropractic · Bluffdale, UT",
+  eyebrow: "Sports Medicine Chiropractic · Bluffdale, UT",
 
   /** Chiro Cat is the scheduler linked from the practice's listings. */
   bookingUrl: "https://chirocat.app/wasatch-wellness-chiropractic/bookings",
@@ -34,10 +34,34 @@ export const siteConfig = {
   },
 
   hours: [
-    { days: "Mon / Tue / Thu", time: "8:00am – 12:30pm · 1:30pm – 4:00pm" },
-    { days: "Wednesday", time: "1:15pm – 6:15pm" },
-    { days: "Friday", time: "8:00am – 12:00pm · 12:30pm – 3:00pm" },
-    { days: "Sat / Sun", time: "Closed" },
+    { days: "Monday", time: "8:30am – 5:30pm" },
+    { days: "Tuesday", time: "8:30am – 2:00pm" },
+    { days: "Wednesday", time: "8:30am – 5:30pm" },
+    { days: "Thursday", time: "8:30am – 7:00pm" },
+    { days: "Friday", time: "8:30am – 2:30pm" },
+    { days: "Saturday", time: "8:30am – 11:00am" },
+    { days: "Sunday", time: "Closed" },
+  ],
+
+  social: [
+    {
+      label: "Instagram",
+      handle: "docfife.sportschiro",
+      href: "https://www.instagram.com/docfife.sportschiro/",
+    },
+    { label: "X", handle: "doc_fife", href: "https://x.com/doc_fife" },
+    {
+      label: "Facebook",
+      handle: "Wasatch Wellness Chiropractic",
+      /* Numeric URL is the one the practice links from its own site; Facebook
+         has no vanity handle for the page. */
+      href: "https://www.facebook.com/profile.php?id=100089528007079",
+    },
+    {
+      label: "YouTube",
+      handle: "docfife.sportschiro",
+      href: "https://www.youtube.com/@docfife.sportschiro",
+    },
   ],
 
   nav: [
@@ -54,8 +78,8 @@ export const siteConfig = {
  * Both logo files are square-ish badges with an opaque background baked in
  * (they are screenshots, not cut-outs), so they are clipped to a circle where
  * they are used. `logoDark` is the version drawn for dark backgrounds and is
- * the only one that suits this navy layout; `logoLight` is dark artwork on
- * white and is kept here for light-background use such as email or print.
+ * the only one that suits this layout; `logoLight` is dark artwork on white
+ * and is kept here for light-background use such as email or print.
  */
 export const photos = {
   hero: "/coaching-1.jpg",

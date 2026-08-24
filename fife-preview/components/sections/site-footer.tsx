@@ -28,10 +28,24 @@ export function SiteFooter() {
                 {siteConfig.practice}
               </a>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Sports chiropractic and applied kinesiology in Bluffdale, Utah.
-                Root-cause care built around your nervous system, not a
-                cookie-cutter plan.
+                Sports medicine chiropractic in Bluffdale, Utah. Test, treat,
+                train — for athletes and for everyone else.
               </p>
+              <ul className="mt-5 flex gap-3">
+                {siteConfig.social.map((account) => (
+                  <li key={account.label}>
+                    <a
+                      href={account.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${account.label} — ${account.handle}`}
+                      className="flex size-9 items-center justify-center rounded-full border border-line text-ink-muted transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+                    >
+                      <SocialIcon label={account.label} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="grid gap-10 sm:grid-cols-2">
@@ -96,5 +110,55 @@ export function SiteFooter() {
       </Reveal>
     </footer>
   );
+}
+
+/* lucide-react does not ship brand marks, so these are drawn in its style. */
+const iconProps = {
+  viewBox: "0 0 24 24",
+  className: "size-4",
+  "aria-hidden": true,
+} as const;
+
+const strokeProps = {
+  ...iconProps,
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.75,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+
+function SocialIcon({ label }: { label: string }) {
+  switch (label) {
+    case "Instagram":
+      return (
+        <svg {...strokeProps}>
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "X":
+      return (
+        <svg {...iconProps} fill="currentColor">
+          <path d="M17.53 3h3.2l-6.99 7.99L22 21h-6.19l-4.85-6.34L5.4 21H2.2l7.29-8.33L2 3h6.35l4.53 5.99L17.53 3Zm-1.12 16.05h1.77L7.68 4.86H5.78l10.63 14.19Z" />
+        </svg>
+      );
+    case "Facebook":
+      return (
+        <svg {...strokeProps}>
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      );
+    case "YouTube":
+      return (
+        <svg {...strokeProps}>
+          <path d="M2.5 12c0-2.1.2-3.6.4-4.5a2.6 2.6 0 0 1 1.9-1.9C6.3 5.3 9 5.2 12 5.2s5.7.1 7.2.4a2.6 2.6 0 0 1 1.9 1.9c.2.9.4 2.4.4 4.5s-.2 3.6-.4 4.5a2.6 2.6 0 0 1-1.9 1.9c-1.5.3-4.2.4-7.2.4s-5.7-.1-7.2-.4a2.6 2.6 0 0 1-1.9-1.9c-.2-.9-.4-2.4-.4-4.5Z" />
+          <path d="m10.2 9.3 4.6 2.7-4.6 2.7V9.3Z" />
+        </svg>
+      );
+    default:
+      return null;
+  }
 }
 

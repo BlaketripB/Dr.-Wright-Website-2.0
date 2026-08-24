@@ -7,19 +7,31 @@ import { Reveal } from "@/components/reveal";
 import { BookNowButton } from "@/components/book-now-button";
 import { photos, siteConfig } from "@/lib/site-config";
 
-const CREDENTIALS = [
-  "Doctor of Chiropractic, Parker University",
-  "MS in Neuroscience, Parker University",
-  "BS in Kinesiology, University of Utah",
-  "Certified in Applied Kinesiology, dry needling, cupping and dynamic taping",
-  "Founder of Wasatch Wellness Chiropractic",
+/** Completed and awarded. Safe to display without qualification. */
+const EARNED = [
+  "Doctorate of Chiropractic",
+  "Master's in Neuroscience",
+  "Bachelor's in Kinesiology",
+  "Bachelor's in Anatomy",
+  "Certified in dry needling, cupping, dynamic taping and Applied Kinesiology",
+];
+
+/**
+ * NOT YET AWARDED. These must never appear alongside the earned credentials or
+ * without the "in progress" framing — listing them as held would misrepresent
+ * his qualifications.
+ */
+const IN_PROGRESS = [
+  { abbr: "DACBSP", name: "Diplomate, American Chiropractic Board of Sports Physicians" },
+  { abbr: "CCSP", name: "Certified Chiropractic Sports Physician" },
+  { abbr: "CPSS", name: "Certified Physical Preparation Specialist" },
 ];
 
 export function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-y border-line/60 bg-forest-900 py-24 sm:py-32"
+      className="scroll-mt-24 border-y border-line/60 bg-surface-900 py-24 sm:py-32"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
         <Reveal direction="right">
@@ -62,24 +74,52 @@ export function About() {
                 patients present the same way.
               </p>
               <p>
-                Alongside his Doctorate in Chiropractic he holds a Master&rsquo;s
-                in Neuroscience and certification in Applied Kinesiology, which
-                shapes how he assesses athletes: test the system, find the weak
-                link, then treat it. Care plans are designed to taper, starting
-                more frequent and stepping down as you improve.
+                His background is built for sports medicine: a Doctorate of
+                Chiropractic on top of a Master&rsquo;s in Neuroscience and
+                degrees in Kinesiology and Anatomy. That shapes how he works
+                with athletes — test the system, find the weak link, treat it,
+                then train it until it holds. He is currently pursuing his
+                diplomate in sports medicine.
               </p>
             </div>
           </Reveal>
 
           <Reveal direction="left" delay={0.2}>
-            <ul className="flex flex-col gap-3">
-              {CREDENTIALS.map((credential) => (
-                <li key={credential} className="flex items-start gap-3 text-sm text-ink">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" />
-                  <span>{credential}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-6">
+              <div>
+                <h3 className="text-xs font-semibold tracking-[0.18em] text-ink-muted uppercase">
+                  Education &amp; certifications
+                </h3>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {EARNED.map((credential) => (
+                    <li
+                      key={credential}
+                      className="flex items-start gap-3 text-sm text-ink"
+                    >
+                      <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-accent" />
+                      <span>{credential}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-micro/40 bg-surface-800/70 p-5">
+                <h3 className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-ink uppercase">
+                  <span aria-hidden className="size-2 rounded-full bg-micro" />
+                  In progress — not yet awarded
+                </h3>
+                <ul className="mt-4 flex flex-col gap-2.5">
+                  {IN_PROGRESS.map((item) => (
+                    <li key={item.abbr} className="text-sm text-ink-muted">
+                      <span className="font-semibold text-ink">{item.abbr}</span>
+                      {" — "}
+                      {item.name}
+                      <span className="text-ink-muted"> (candidate)</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Reveal>
 
           <Reveal direction="left" delay={0.26}>

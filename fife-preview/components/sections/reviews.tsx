@@ -19,7 +19,7 @@ const REVIEWS: string[] = [
 
 export function Reviews() {
   return (
-    <section id="reviews" className="scroll-mt-24 border-y border-line/60 bg-forest-900 py-24 sm:py-32">
+    <section id="reviews" className="scroll-mt-24 border-y border-line/60 bg-surface-900 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Patient reviews"
@@ -41,10 +41,10 @@ export function Reviews() {
 
 function ReviewCard({ quote }: { quote: string }) {
   return (
-    <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-line bg-forest-800 p-8 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-forest-700">
+    <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-line bg-surface-800 p-8 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-700">
       <Quote
         aria-hidden
-        className="absolute -top-2 right-4 size-20 text-forest-600/50 transition-colors duration-300 group-hover:text-accent/15"
+        className="absolute -top-2 right-4 size-20 text-surface-600/50 transition-colors duration-300 group-hover:text-accent/15"
       />
 
       <blockquote className="relative flex-1 text-base leading-relaxed text-ink">

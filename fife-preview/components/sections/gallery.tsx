@@ -19,7 +19,7 @@ export function Gallery() {
         <div className="mt-16 grid gap-5 sm:grid-cols-2">
           {photos.gallery.map((photo, index) => (
             <Reveal key={photo.src} delay={index * 0.1}>
-              <figure className="group relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-forest-800 transition duration-300 ease-out hover:border-accent/40">
+              <figure className="group relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface-800 transition duration-300 ease-out hover:border-accent/40">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
