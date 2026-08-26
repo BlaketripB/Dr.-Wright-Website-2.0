@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   AudioWaveform,
   Bandage,
@@ -8,6 +9,7 @@ import {
   Droplets,
   Dumbbell,
   Gauge,
+  Move3d,
   Scale,
   StretchHorizontal,
   Syringe,
@@ -21,6 +23,7 @@ import {
 
 import { Reveal } from "@/components/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { performanceLabLogo } from "@/lib/site-config";
 
 type Service = {
   icon: LucideIcon;
@@ -31,6 +34,8 @@ type Service = {
 type ServiceGroup = {
   label: string;
   blurb: string;
+  /** Renders the label as the Performance Lab wordmark on a dark panel. */
+  branded?: boolean;
   services: Service[];
 };
 
@@ -59,7 +64,7 @@ const GROUPS: ServiceGroup[] = [
       },
       {
         icon: Waves,
-        title: "Shockwave Therapy",
+        title: "Shockwave",
         description:
           "Acoustic pulses directed at stubborn tendon and soft-tissue problems that have stopped responding.",
       },
@@ -84,9 +89,22 @@ const GROUPS: ServiceGroup[] = [
     ],
   },
   {
-    label: "Performance & Recovery",
-    blurb: "Rebuilding the weak link, then making sure it holds.",
+    label: "WWC Performance Lab",
+    blurb: "Testing, coaching and recovery built to make the fix hold.",
+    branded: true,
     services: [
+      {
+        icon: Timer,
+        title: "Quickness & Get-Off Step",
+        description:
+          "Reaction and first-step work, correcting the get-off step that decides most short-distance matchups.",
+      },
+      {
+        icon: Gauge,
+        title: "Muscle Tension Testing",
+        description:
+          "Measured testing that finds asymmetries in how hard each side is working before they become pain.",
+      },
       {
         icon: Dumbbell,
         title: "Rehab Exercises",
@@ -100,22 +118,16 @@ const GROUPS: ServiceGroup[] = [
           "Prescribed mobility work aimed at the restrictions most likely to cause your next injury.",
       },
       {
+        icon: Move3d,
+        title: "Lifting Form & Movement Coaching",
+        description:
+          "Coaching on how you actually move under load, so training builds you up instead of grinding you down.",
+      },
+      {
         icon: Scale,
         title: "Muscle Balancing",
         description:
           "Sports kinesiology to even out the side-to-side and front-to-back imbalances that drive overuse.",
-      },
-      {
-        icon: Gauge,
-        title: "Muscle Tension Testing",
-        description:
-          "Measured testing that finds asymmetries in how hard each side is working before they become pain.",
-      },
-      {
-        icon: Timer,
-        title: "Quickness Training",
-        description:
-          "Reaction, footwork and change-of-direction drills to get your speed back after time off.",
       },
       {
         icon: Thermometer,
@@ -150,13 +162,7 @@ export function Services() {
         {GROUPS.map((group) => (
           <div key={group.label} className="mt-16">
             <Reveal>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                <h3 className="text-sm font-semibold tracking-[0.18em] text-ink uppercase">
-                  {group.label}
-                </h3>
-                <span aria-hidden className="hidden h-px flex-1 bg-line sm:block" />
-                <p className="text-sm text-ink-muted">{group.blurb}</p>
-              </div>
+              {group.branded ? <BrandedGroupHeader group={group} /> : <GroupHeader group={group} />}
             </Reveal>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -173,20 +179,53 @@ export function Services() {
   );
 }
 
+function GroupHeader({ group }: { group: ServiceGroup }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <h3 className="text-sm font-semibold tracking-[0.18em] text-ink uppercase">
+        {group.label}
+      </h3>
+      <span aria-hidden className="hidden h-px flex-1 bg-line sm:block" />
+      <p className="text-sm text-ink-muted">{group.blurb}</p>
+    </div>
+  );
+}
+
 /**
- * PNK is Dr. Fife's own technique, so it gets its own card rather than sitting
- * in a grid with the standard modalities.
+ * The Performance Lab is its own sub-brand, so its header is the wordmark on a
+ * dark panel. The artwork is white on transparent and would disappear on any
+ * lighter surface.
+ */
+function BrandedGroupHeader({ group }: { group: ServiceGroup }) {
+  return (
+    <div className="flex flex-col gap-5 rounded-2xl border border-line bg-base-900 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
+      {performanceLabLogo ? (
+        <Image
+          src={performanceLabLogo}
+          alt={group.label}
+          width={640}
+          height={160}
+          className="h-11 w-auto sm:h-14"
+        />
+      ) : (
+        <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+          {group.label}
+        </h3>
+      )}
+      <p className="max-w-sm text-sm text-ink-muted sm:text-right">{group.blurb}</p>
+    </div>
+  );
+}
+
+/**
+ * PNK is Dr. Fife's own technique, so it gets its own card. Hierarchy comes
+ * from the lighter surface and the accent border rather than a glow.
  */
 function PnkCard() {
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-accent/35 bg-surface-800 p-8 transition duration-300 ease-out hover:border-accent/60 sm:p-10">
-      <div
-        aria-hidden
-        className="accent-glow-top pointer-events-none absolute inset-0 opacity-80"
-      />
-
-      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
-        <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-accent/40 bg-accent/15 text-accent transition duration-300 group-hover:bg-accent group-hover:text-accent-contrast">
+    <article className="relative overflow-hidden rounded-3xl border border-accent/40 bg-surface-700 p-8 sm:p-10">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
+        <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl border border-accent/40 bg-accent/15 text-accent">
           <Brain className="size-8" />
         </div>
 
@@ -212,20 +251,13 @@ function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
 
   return (
-    <article className="group relative h-full overflow-hidden rounded-2xl border border-line bg-surface-800 p-7 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-700">
-      <div
-        aria-hidden
-        className="accent-glow-top pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
-
-      <div className="relative flex size-12 items-center justify-center rounded-xl border border-secondary-light/80 bg-secondary/25 text-accent transition duration-300 group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-contrast">
+    <article className="group h-full rounded-2xl border border-line bg-surface-800 p-7 transition-colors duration-200 hover:border-accent/40 hover:bg-surface-700">
+      <div className="flex size-12 items-center justify-center rounded-xl border border-secondary-light/80 bg-secondary/25 text-accent transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-contrast">
         <Icon className="size-6" />
       </div>
 
-      <h3 className="relative mt-6 text-lg font-semibold text-ink">{service.title}</h3>
-      <p className="relative mt-3 text-sm leading-relaxed text-ink-muted">
-        {service.description}
-      </p>
+      <h3 className="mt-6 text-lg font-semibold text-ink">{service.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-ink-muted">{service.description}</p>
     </article>
   );
 }

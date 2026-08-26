@@ -34,7 +34,7 @@ export function CtaBand() {
               href={siteConfig.phoneHref}
               /* The band is the lightest surface on the page, so the hairline
                  needs an accent tint to stay legible against it. */
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent/30 px-8 py-4 text-base font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-surface-600/60 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent/30 px-8 py-4 text-base font-semibold text-ink transition-colors duration-200 hover:border-accent/60 hover:bg-surface-600 sm:w-auto"
             >
               <Phone className="size-4" />
               {siteConfig.phone}

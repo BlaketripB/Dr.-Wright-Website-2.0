@@ -10,8 +10,8 @@ type BookNowButtonProps = {
 };
 
 /**
- * The primary call to action. Sends visitors to `siteConfig.bookingUrl`, which
- * is a placeholder anchor until the real scheduling link exists.
+ * The primary call to action. Flat by design — hover shifts the background
+ * only. No shadow or glow.
  */
 export function BookNowButton({
   label = "Book Now",
@@ -27,9 +27,7 @@ export function BookNowButton({
       rel={external ? "noreferrer" : undefined}
       className={cn(
         "group inline-flex items-center justify-center gap-2 rounded-full bg-accent font-semibold text-accent-contrast",
-        "shadow-[0_10px_40px_-12px_var(--brand-accent)] transition duration-300 ease-out",
-        "hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-[0_18px_50px_-12px_var(--brand-accent)]",
-        "active:translate-y-0",
+        "transition-colors duration-200 ease-out hover:bg-accent-hover active:bg-accent",
         size === "lg" ? "px-8 py-4 text-base" : "px-6 py-3 text-sm",
         className,
       )}

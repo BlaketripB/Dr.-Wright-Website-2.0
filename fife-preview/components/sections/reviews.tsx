@@ -41,7 +41,7 @@ export function Reviews() {
 
 function ReviewCard({ quote }: { quote: string }) {
   return (
-    <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-line bg-surface-800 p-8 transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-700">
+    <figure className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-2xl border border-line bg-surface-800 p-8 transition-colors duration-200 hover:border-accent/40 hover:bg-surface-700">
       <Quote
         aria-hidden
         className="absolute -top-2 right-4 size-20 text-surface-600/50 transition-colors duration-300 group-hover:text-accent/15"

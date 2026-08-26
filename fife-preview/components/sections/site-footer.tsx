@@ -39,7 +39,7 @@ export function SiteFooter() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${account.label} — ${account.handle}`}
-                      className="flex size-9 items-center justify-center rounded-full border border-line text-ink-muted transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent"
+                      className="flex size-9 items-center justify-center rounded-full border border-line text-ink-muted transition-colors duration-200 hover:border-accent/50 hover:bg-surface-800 hover:text-accent"
                     >
                       <SocialIcon label={account.label} />
                     </a>

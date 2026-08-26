@@ -95,7 +95,7 @@ export function Hero() {
             <BookNowButton size="lg" className="w-full sm:w-auto" />
             <a
               href="#services"
-              className="inline-flex w-full items-center justify-center rounded-full border border-line-strong px-8 py-4 text-base font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-surface-800/70 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-full border border-line-strong px-8 py-4 text-base font-semibold text-ink transition-colors duration-200 hover:border-accent/50 hover:bg-surface-800 sm:w-auto"
             >
               Explore services
             </a>
