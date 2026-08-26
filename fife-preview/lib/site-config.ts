@@ -100,14 +100,14 @@ export const photos = {
 
 /**
  * The "WWC Performance Lab" wordmark, used as the header for the performance
- * services group. It is white on transparent, so wherever it renders it has to
- * sit on a dark panel.
+ * services group. White artwork on a transparent background, so it only works
+ * on a dark surface.
  *
- * Drop `wwc-performance-lab.png` into `public/` and set this to
- * "/wwc-performance-lab.png". Until then the group falls back to a text
- * header, so nothing ships as a broken image.
+ * Derived from the supplied IMG_4076.jpeg: cropped to the artwork (the original
+ * was 58% empty padding) and the baked black background converted to real
+ * transparency. Set to undefined to fall back to a text header.
  */
-export const performanceLabLogo: string | undefined = undefined;
+export const performanceLabLogo: string | undefined = "/wwc-performance-lab.png";
 
 export function isExternalLink(href: string) {
   return href.startsWith("http://") || href.startsWith("https://");

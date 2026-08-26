@@ -200,12 +200,13 @@ function BrandedGroupHeader({ group }: { group: ServiceGroup }) {
   return (
     <div className="flex flex-col gap-5 rounded-2xl border border-line bg-base-900 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
       {performanceLabLogo ? (
+        /* Stacked lockup, so it needs real height for "PERFORMANCE LAB" to read. */
         <Image
           src={performanceLabLogo}
           alt={group.label}
-          width={640}
-          height={160}
-          className="h-11 w-auto sm:h-14"
+          width={851}
+          height={684}
+          className="h-24 w-auto sm:h-28"
         />
       ) : (
         <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
