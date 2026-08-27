@@ -1,10 +1,8 @@
 /**
  * Practice details for Wasatch Wellness Chiropractic.
  *
- * Sourced from the practice's own site (wasatchwellnessut.com/contact) and
- * cross-checked against the NPI registry. Third-party directories list
- * conflicting hours, so the hours below follow the official contact page and
- * should be confirmed with Dr. Fife before launch.
+ * Hours were provided by Dr. Fife for launch. Address, phone and booking
+ * were cross-checked against the practice's listings and the NPI registry.
  */
 export const siteConfig = {
   doctor: "Dr. Colbey C. Fife, DC",
@@ -33,14 +31,15 @@ export const siteConfig = {
       "https://www.google.com/maps?q=14241+S+Redwood+Rd+Unit+A103,+Bluffdale,+UT+84065&output=embed",
   },
 
+  /** Each day can hold more than one block; Tuesday splits morning and evening. */
   hours: [
-    { days: "Monday", time: "8:30am – 5:30pm" },
-    { days: "Tuesday", time: "8:30am – 2:00pm" },
-    { days: "Wednesday", time: "8:30am – 5:30pm" },
-    { days: "Thursday", time: "8:30am – 7:00pm" },
-    { days: "Friday", time: "8:30am – 2:30pm" },
-    { days: "Saturday", time: "8:30am – 11:00am" },
-    { days: "Sunday", time: "Closed" },
+    { days: "Monday", blocks: ["8:30am – 5:30pm"] },
+    { days: "Tuesday", blocks: ["8:30am – 12:30pm", "8:00pm – 9:00pm"] },
+    { days: "Wednesday", blocks: ["8:30am – 5:30pm"] },
+    { days: "Thursday", blocks: ["8:30am – 7:00pm"] },
+    { days: "Friday", blocks: ["8:30am – 2:30pm"] },
+    { days: "Saturday", blocks: ["8:30am – 11:00am"] },
+    { days: "Sunday", blocks: ["Closed"] },
   ],
 
   social: [

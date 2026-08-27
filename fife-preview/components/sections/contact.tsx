@@ -66,7 +66,11 @@ export function Contact() {
                     >
                       <span className="whitespace-nowrap">{entry.days}</span>
                       <span className="text-ink-muted sm:text-right">
-                        {entry.time}
+                        {entry.blocks.map((block) => (
+                          <span key={block} className="block whitespace-nowrap">
+                            {block}
+                          </span>
+                        ))}
                       </span>
                     </li>
                   ))}
