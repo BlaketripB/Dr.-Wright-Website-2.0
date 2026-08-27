@@ -41,7 +41,7 @@ type ServiceGroup = {
 
 const GROUPS: ServiceGroup[] = [
   {
-    label: "Treatment",
+    label: "Treatment & Recovery",
     blurb: "Hands-on and instrument work to settle the injury down.",
     services: [
       {
@@ -89,7 +89,7 @@ const GROUPS: ServiceGroup[] = [
     ],
   },
   {
-    label: "WWC Performance Lab",
+    label: "Performance & Rehab",
     blurb: "Testing, coaching and recovery built to make the fix hold.",
     branded: true,
     services: [
@@ -192,28 +192,29 @@ function GroupHeader({ group }: { group: ServiceGroup }) {
 }
 
 /**
- * The Performance Lab is its own sub-brand, so its header is the wordmark on a
- * dark panel. The artwork is white on transparent and would disappear on any
- * lighter surface.
+ * Performance & Rehab keeps the WWC Performance Lab wordmark beside the
+ * heading. The artwork is white on transparent, so it sits on a dark panel.
  */
 function BrandedGroupHeader({ group }: { group: ServiceGroup }) {
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-line bg-base-900 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
-      {performanceLabLogo ? (
-        /* Stacked lockup, so it needs real height for "PERFORMANCE LAB" to read. */
-        <Image
-          src={performanceLabLogo}
-          alt={group.label}
-          width={851}
-          height={684}
-          className="h-24 w-auto sm:h-28"
-        />
-      ) : (
-        <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+    <div className="rounded-2xl border border-line bg-base-900 px-6 py-7 sm:px-8">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h3 className="text-sm font-semibold tracking-[0.18em] text-ink uppercase">
           {group.label}
         </h3>
-      )}
-      <p className="max-w-sm text-sm text-ink-muted sm:text-right">{group.blurb}</p>
+        <span aria-hidden className="hidden h-px flex-1 bg-line sm:block" />
+        <p className="text-sm text-ink-muted">{group.blurb}</p>
+      </div>
+
+      {performanceLabLogo ? (
+        <Image
+          src={performanceLabLogo}
+          alt="WWC Performance Lab"
+          width={851}
+          height={684}
+          className="mt-6 h-24 w-auto sm:h-28"
+        />
+      ) : null}
     </div>
   );
 }

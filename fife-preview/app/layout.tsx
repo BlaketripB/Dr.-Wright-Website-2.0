@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = "https://docfife.com";
+const siteUrl = siteConfig.siteUrl;
 const title = "Wasatch Wellness Chiropractic | Sports Chiropractor in Bluffdale, UT";
 const description =
   "Sports chiropractic care from Dr. Colbey Fife, DC in Bluffdale, Utah. Sports recovery and performance for athletes and families across the Salt Lake area.";

@@ -5,6 +5,7 @@
  * were cross-checked against the practice's listings and the NPI registry.
  */
 export const siteConfig = {
+  siteUrl: "https://docfife.com",
   doctor: "Dr. Colbey C. Fife, DC",
   doctorShort: "Dr. Fife",
   practice: "Wasatch Wellness Chiropractic",
